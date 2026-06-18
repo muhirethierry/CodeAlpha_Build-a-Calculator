@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern, accessible calculator with history and dark/light theme.">
+  <meta name="theme-color" content="#667eea">
+  <title>Modern Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='12' y='12' width='76' height='76' rx='14' fill='%230084d6'/><rect x='20' y='20' width='60' height='20' rx='6' fill='%23ffffff'/><circle cx='32' cy='56' r='6' fill='%23ffffff'/><circle cx='50' cy='56' r='6' fill='%23ffffff'/><circle cx='68' cy='56' r='6' fill='%23ffffff'/><circle cx='32' cy='74' r='6' fill='%23ffffff'/><circle cx='50' cy='74' r='6' fill='%23ffffff'/><circle cx='68' cy='74' r='6' fill='%23ffffff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="calculator" role="application" aria-label="Calculator">
+
+      <div class="calculator-header">
+        <div class="title">Modern Calculator</div>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark/light theme" title="Switch theme">🌙</button>
+      </div>
+
+      <div class="display-wrapper">
+        <input
+          type="text"
+          id="display"
+          inputmode="decimal"
+          autocomplete="off"
+          aria-label="Calculator display"
+          aria-live="polite"
+        >
+      </div>
+
+      <div class="buttons" role="group" aria-label="Calculator buttons">
+        <button type="button" class="btn-clear" data-action="clear" aria-label="Clear all">C</button>
+        <button type="button" class="btn-clear" data-action="backspace" aria-label="Delete last">⌫</button>
+        <button type="button" class="btn-memory" data-memory="add" aria-label="Memory add">M+</button>
+        <button type="button" class="btn-memory" data-memory="subtract" aria-label="Memory subtract">M-</button>
+
+        <button type="button" class="btn-memory" data-memory="recall" aria-label="Memory recall">MR</button>
+        <button type="button" class="btn-memory" data-memory="clear" aria-label="Memory clear">MC</button>
+        <button type="button" class="btn-fn" data-value="sqrt(" aria-label="Square root">√</button>
+        <button type="button" class="btn-fn" data-value="log(" aria-label="Logarithm">log</button>
+        <button type="button" class="btn-op" data-action="percent" aria-label="Percent">%</button>
+
+        <button type="button" data-value="7">7</button>
+        <button type="button" data-value="8">8</button>
+        <button type="button" data-value="9">9</button>
+        <button type="button" class="btn-op" data-value="/" aria-label="Divide">÷</button>
+
+        <button type="button" data-value="4">4</button>
+        <button type="button" data-value="5">5</button>
+        <button type="button" data-value="6">6</button>
+        <button type="button" class="btn-op" data-value="*" aria-label="Multiply">×</button>
+
+        <button type="button" data-value="1">1</button>
+        <button type="button" data-value="2">2</button>
+        <button type="button" data-value="3">3</button>
+        <button type="button" class="btn-op" data-value="-" aria-label="Subtract">−</button>
+
+        <button type="button" class="btn-fn" data-value="(" aria-label="Open parenthesis">(</button>
+        <button type="button" class="btn-fn" data-value=")" aria-label="Close parenthesis">)</button>
+        <button type="button" data-value="0">0</button>
+        <button type="button" data-value=".">.</button>
+
+        <button type="button" class="btn-op" data-value="+" aria-label="Add">+</button>
+        <button type="button" class="btn-eq" data-action="equals" aria-label="Equals">=</button>
+      </div>
+
+      <div class="history-panel" aria-label="Calculation history">
+        <div class="history-header">
+          <span>History</span>
+          <div class="history-controls">
+            <button id="toggle-history" type="button">Show</button>
+            <button id="clear-history" type="button">Clear All</button>
+          </div>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite">
+          <div class="history-empty">No calculations yet.</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>
